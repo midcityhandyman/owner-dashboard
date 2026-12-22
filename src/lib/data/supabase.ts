@@ -142,7 +142,7 @@ export function createSupabaseSource(options: SupabaseOptions): DataSource {
       const [leads, jobs, changeOrders, reviewRequests] = await Promise.all([
         select("leads", {
           or: `(${within("created_at", range)},${within("booked_at", range)},${within("decided_at", range)})`,
-          order: "created_at.asc",
+          order: "created_at.asc,id.asc",
         }),
         select("jobs", { and: `(completed_at.gte.${range.from.toISOString()},completed_at.lt.${range.to.toISOString()})`, order: "id.asc" }),
         select("change_orders", {
